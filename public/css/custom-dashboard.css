@@ -1,0 +1,9 @@
+/* Remove Filament Widget Default Padding for Full-Width Banner */
+.fi-wi-dashboard-banner-widget {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.fi-wi-dashboard-banner-widget>div {
+    padding: 0 !important;
+}

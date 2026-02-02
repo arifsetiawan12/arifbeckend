@@ -1,0 +1,780 @@
+{
+    "info": {
+        "name": "Tiket Event API",
+        "description": "API Collection untuk Sistem Tiket Event",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000/api",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"no_telepon\": \"081234567890\",\n  \"role\": \"customer\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/register",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data.token) {",
+                                    "    pm.collectionVariables.set('token', jsonData.data.token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "logout"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "name",
+                                    "value": "John Doe Updated",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "no_telepon",
+                                    "value": "081234567890",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "foto_profil",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Events",
+            "item": [
+                {
+                    "name": "Get All Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/events?status=open&search=&page=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "open"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Event by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/events/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Upcoming Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/events-upcoming",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events-upcoming"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Event (Organizer)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "nama_event",
+                                    "value": "Concert Rock 2024",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "deskripsi",
+                                    "value": "Amazing rock concert with top bands",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "tanggal_event",
+                                    "value": "2024-12-31",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "waktu_mulai",
+                                    "value": "19:00:00",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "waktu_selesai",
+                                    "value": "23:00:00",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "lokasi",
+                                    "value": "Jakarta Convention Center",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kapasitas",
+                                    "value": "1000",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "harga_tiket",
+                                    "value": "150000",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "foto_banner",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/events",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Event (Organizer)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "nama_event",
+                                    "value": "Updated Event Name",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "open",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/events/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Event (Organizer)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/events/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Kategori Tiket",
+            "item": [
+                {
+                    "name": "Get Kategori by Event",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/events/1/kategori",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events",
+                                "1",
+                                "kategori"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Kategori (Organizer)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"event_id\": 1,\n  \"nama_kategori\": \"VIP\",\n  \"harga\": 500000,\n  \"kuota\": 100,\n  \"benefit\": \"Front row seat, meet & greet\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/kategori-tiket",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "kategori-tiket"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Kategori (Organizer)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"harga\": 450000,\n  \"kuota\": 120\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/kategori-tiket/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "kategori-tiket",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Kategori (Organizer)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/kategori-tiket/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "kategori-tiket",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Pemesanan",
+            "item": [
+                {
+                    "name": "Create Pemesanan",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"event_id\": 1,\n  \"kategori_tiket_id\": 1,\n  \"jumlah_tiket\": 2,\n  \"metode_pembayaran\": \"transfer\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/pemesanan",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "pemesanan"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get My Pemesanan",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/pemesanan/my",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "pemesanan",
+                                "my"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Pemesanan Detail",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/pemesanan/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "pemesanan",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Confirm Payment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/pemesanan/1/confirm",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "pemesanan",
+                                "1",
+                                "confirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Pemesanan",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/pemesanan/1/cancel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "pemesanan",
+                                "1",
+                                "cancel"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Tiket",
+            "item": [
+                {
+                    "name": "Get My Tickets",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/tiket/my",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "tiket",
+                                "my"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Ticket Detail",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/tiket/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "tiket",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Scan Ticket",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"kode_tiket\": \"TIK1234567890\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/tiket/scan",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "tiket",
+                                "scan"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Reports (Organizer/Admin)",
+            "item": [
+                {
+                    "name": "Dashboard Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/dashboard",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "dashboard"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Sales Report",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/report/sales?start_date=2024-01-01&end_date=2024-12-31",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "report",
+                                "sales"
+                            ],
+                            "query": [
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-01-01"
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-12-31"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Attendance Report",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/report/attendance/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "report",
+                                "attendance",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Event Performance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/report/event-performance",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "report",
+                                "event-performance"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Upload Test</title>
+    <meta name="csrf-token" content="">
+</head>
+<body>
+    <h1>Debug Upload Test</h1>
+    <form id="uploadForm" enctype="multipart/form-data">
+        <input type="file" id="fileInput" name="bukti_transfer" accept="image/*" required>
+        <button type="submit">Test Upload</button>
+    </form>
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const fileInput = document.getElementById("fileInput");
+            
+            if (fileInput.files.length > 0) {
+                formData.append("bukti_transfer", fileInput.files[0]);
+            }
+            
+            try {
+                const response = await fetch("/debug-upload", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRF-TOKEN": document.querySelector("meta[name=csrf-token]").getAttribute("content")
+                    },
+                    body: formData
+                });
+                
+                const result = await response.json();
+                document.getElementById("result").innerHTML = "<pre>" + JSON.stringify(result, null, 2) + "</pre>";
+            } catch (error) {
+                document.getElementById("result").innerHTML = "<p>Error: " + error.message + "</p>";
+            }
+        });
+    </script>
+</body>
+</html>

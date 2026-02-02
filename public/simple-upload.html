@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Upload Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 15px; }
+        .btn { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Simple Upload Test</h1>
+    <form action="/test-upload" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_token" value="">
+        <div class="form-group">
+            <label>Select Image:</label><br>
+            <input type="file" name="image" accept="image/*" required>
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn">Upload</button>
+        </div>
+    </form>
+    
+    <h2>Instructions:</h2>
+    <ol>
+        <li>Select a small image file (< 1MB)</li>
+        <li>Click Upload</li>
+        <li>Check if upload succeeds</li>
+        <li>If successful, try the admin panel</li>
+    </ol>
+</body>
+</html>
